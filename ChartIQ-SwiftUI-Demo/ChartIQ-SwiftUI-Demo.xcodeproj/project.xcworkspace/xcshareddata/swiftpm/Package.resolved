@@ -1,0 +1,15 @@
+{
+  "originHash" : "6736e664a7f65843835175f537b3979090a74d4df1fba6dccf5e3a7cbe7cd804",
+  "pins" : [
+    {
+      "identity" : "chartiq-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ChartIQ/ChartIQ-iOS-SDK.git",
+      "state" : {
+        "revision" : "1db96af5d7a39a73ab0733870a772b7c39584c0b",
+        "version" : "4.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}
