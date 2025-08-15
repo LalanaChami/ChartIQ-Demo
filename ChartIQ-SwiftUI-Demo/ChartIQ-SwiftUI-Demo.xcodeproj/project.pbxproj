@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		335669412E4D33410060DB7F /* ChartIQ in Frameworks */ = {isa = PBXBuildFile; productRef = 335669402E4D33410060DB7F /* ChartIQ */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		33EA3DE42E4D110400976FDE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				335669412E4D33410060DB7F /* ChartIQ in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = "ChartIQ-SwiftUI-Demo";
 			packageProductDependencies = (
+				335669402E4D33410060DB7F /* ChartIQ */,
 			);
 			productName = "ChartIQ-SwiftUI-Demo";
 			productReference = 33EA3DD62E4D110100976FDE /* ChartIQ-SwiftUI-Demo.app */;
@@ -588,6 +594,14 @@
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		335669402E4D33410060DB7F /* ChartIQ */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 33EA3E002E4D1DB300976FDE /* XCRemoteSwiftPackageReference "ChartIQ-iOS-SDK" */;
+			productName = ChartIQ;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 33EA3DCE2E4D110100976FDE /* Project object */;
 }
