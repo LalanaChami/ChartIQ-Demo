@@ -38,11 +38,20 @@ struct AllStudiesView: View {
                             }
                         }
                     }) {
-                        Text(study.fullName)
-                            .font(.headline)
-                        Text(study.shortName)
-                            .font(.subheadline)
-                            .multilineTextAlignment(.leading)
+                        VStack {
+                            Text(study.shortName)
+                                .font(.headline)
+                                .multilineTextAlignment(.leading)
+                                .padding(0)
+                                .frame(width: 300, alignment: .leading)
+                            
+                            Text(study.fullName)
+                                .font(.caption)
+                                .multilineTextAlignment(.leading)                       .padding(0)
+                                .frame(width: 300, alignment: .leading)
+                            
+                        }
+                        .frame(width: 300, alignment: .leading)
                         
                     }
                 }

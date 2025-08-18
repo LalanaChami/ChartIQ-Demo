@@ -17,6 +17,12 @@ struct ContentView: View {
                     Label("Studies", systemImage: "book.closed.fill")
                 }
                 .environmentObject(studiesManager)
+            
+            ChartTypeSelectionView()
+                .tabItem {
+                    Label("Chart Types", systemImage: "chart.bar")
+                }
+                .environmentObject(studiesManager)
         }
         .onChange(of: chartIQViewInstance) { newChartIQView in
             // Update the StudiesManager when the ChartIQView instance becomes available

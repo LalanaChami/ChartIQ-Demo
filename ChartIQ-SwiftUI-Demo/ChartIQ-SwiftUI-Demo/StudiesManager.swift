@@ -13,7 +13,7 @@ class StudiesManager: ObservableObject {
     @Published var activeStudies: [StudyViewModel] = []
     @Published var allAvailableStudies: [ChartIQStudy] = []
 
-    private var chartIQView: ChartIQView
+    var chartIQView: ChartIQView
 
     init(chartIQView: ChartIQView) {
         self.chartIQView = chartIQView
