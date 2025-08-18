@@ -6,11 +6,18 @@ struct ChartIQViewRepresentable: UIViewRepresentable {
     @Binding var selectedInterval: String?
     @Binding var isCrosshairsEnabled: Bool
     @Binding var isDrawToolEnabled: Bool
+    
+    // Add a binding to pass the ChartIQView instance out
+    @Binding var chartIQViewInstance: ChartIQView?
 
     func makeUIView(context: Context) -> ChartIQView {
         let chartIQView = ChartIQView()
         chartIQView.dataSource = context.coordinator
         chartIQView.delegate = context.coordinator
+        // Assign the created ChartIQView instance to the binding
+        DispatchQueue.main.async { // Ensure UI updates on main thread
+            self.chartIQViewInstance = chartIQView
+        }
         return chartIQView
     }
 
@@ -46,6 +53,7 @@ struct ChartIQViewRepresentable: UIViewRepresentable {
                         newDict[stringKey] = value
                     }
                 }
+                
                 if let date = dict["Date"] as? Date {
                     let dateFormatter = ISO8601DateFormatter()
                     dateFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -57,7 +65,7 @@ struct ChartIQViewRepresentable: UIViewRepresentable {
             do {
                 let jsonData = try JSONSerialization.data(withJSONObject: serializableData, options: [])
                 if let jsonString = String(data: jsonData, encoding: .utf8) {
-                    print("Generated JSON String: \(jsonString)")
+//                    print("Generated JSON String: \(jsonString)")
                     // Explicitly load chart data after the view is loaded, passing JSON string
                     chartIQView.loadChart("AAPL, \(jsonString)")
                 } else {
@@ -88,47 +96,37 @@ struct ChartIQViewRepresentable: UIViewRepresentable {
 
         func pullInitialData(by params: ChartIQQuoteFeedParams, completionHandler: @escaping ([ChartIQData]) -> Void) {
             print("pullInitialData triggered for symbol: \(params.symbol)")
-            // This method is for when ChartIQ requests data from your app.
-            // If you are loading data directly via loadChart(symbol:data:), this might not be called for initial load.
-            // However, it's good to have it correctly implemented for other scenarios or if ChartIQ falls back to it.
             let rawData = HardcodedChartData.generateData()
             let chartIQDataArray = rawData.compactMap { dict -> ChartIQData? in
-//                guard let date = dict["Date"] as? Date,
-//                      let open = dict["Open"] as? Double,
-//                      let high = dict["High"] as? Double,
-//                      let low = dict["Low"] as? Double,
-//                      let close = dict["Close"] as? Double,
-//                      let volume = dict["Volume"] as? Double else { return nil }
                 print("Processing dictionary: \(dict)")
                 guard let date = dict["Date"] as? Date else {
-                    print("Failed to cast Date: \(dict["Date"] ?? "nil")")
+//                    print("Failed to cast Date: \(dict["Date"] ?? "nil")")
                     return nil
                 }
                 guard let open = dict["Open"] as? Double else {
-                    print("Failed to cast Open: \(dict["Open"] ?? "nil")")
+//                    print("Failed to cast Open: \(dict["Open"] ?? "nil")")
                     return nil
                 }
                 guard let high = dict["High"] as? Double else {
-                    print("Failed to cast High: \(dict["High"] ?? "nil")")
+//                    print("Failed to cast High: \(dict["High"] ?? "nil")")
                     return nil
                 }
                 guard let low = dict["Low"] as? Double else {
-                    print("Failed to cast Low: \(dict["Low"] ?? "nil")")
+//                    print("Failed to cast Low: \(dict["Low"] ?? "nil")")
                     return nil
                 }
                 guard let close = dict["Close"] as? Double else {
-                    print("Failed to cast Close: \(dict["Close"] ?? "nil")")
+//                    print("Failed to cast Close: \(dict["Close"] ?? "nil")")
                     return nil
                 }
                 guard let volume = dict["Volume"] as? Double else {
-                    print("Failed to cast Volume: \(dict["Volume"] ?? "nil")")
+//                    print("Failed to cast Volume: \(dict["Volume"] ?? "nil")")
                     return nil
                 }
-                print("Successfully parsed all values for date: \(date)")
-//                return ChartIQData(date: date, open: open, high: high, low: low, close: close, volume: volume, adjClose: close)
+//                print("Successfully parsed all values for date: \(date)")
                 return ChartIQData(date: date, open: open, high: high, low: low, close: close, volume: volume, adjClose: close)
             }
-            print("Number of ChartIQData objects created: \(chartIQDataArray.count)")
+//            print("Number of ChartIQData objects created: \(chartIQDataArray.count)")
             completionHandler(chartIQDataArray)
         }
 
@@ -143,7 +141,6 @@ struct ChartIQViewRepresentable: UIViewRepresentable {
         }
     }
 }
-
 
 
 
