@@ -54,36 +54,34 @@ struct DrawingToolSelectionView: View {
         DrawingToolWrapper(tool: .volumeProfile)
     ]
 
+    @State private var showSettings: Bool = false
+    @State private var selectedToolForSettings: ChartIQDrawingTool? = nil
+
     var body: some View {
         NavigationView {
             List {  // Remove the parameters from List
                 ForEach(drawingTools) { wrapper in
                     let tool = wrapper.tool
-                    HStack {
-                        if let image = tool.toolImage {
-                            Image(uiImage: image)
-                                .resizable()
-                                .frame(width: 24, height: 24)
-                        }
-                        
-                        Text(tool.stringValue.capitalized)
-                        Spacer()
-//                        if tool != .noTool {
-                            NavigationLink(destination: DrawingToolSettingsView(selectedTool: tool)
-                                .environmentObject(drawingToolsManager)) {
-                                    Image(systemName: "gearshape.fill")
-                                        .foregroundColor(.accentColor)
-                                }
-//                        }
-                    }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
+                    Button(action: {
                         drawingToolsManager.setDrawingTool(tool)
-                        dismiss()
+                        selectedToolForSettings = tool
+                        showSettings = true
+                    }) {
+                        HStack {
+                            if let image = tool.toolImage {
+                                Image(uiImage: image)
+                                    .resizable()
+                                    .frame(width: 24, height: 24)
+                            }
+                            
+                            Text(tool.stringValue.capitalized)
+                            Spacer()
+                            Image(systemName: "gearshape.fill")
+                                .foregroundColor(.accentColor)
+                        }
                     }
+                    .buttonStyle(PlainButtonStyle())
                 }
-
-
             }
             .navigationTitle("Drawing Tools")
             .navigationBarTitleDisplayMode(.inline)
@@ -94,6 +92,12 @@ struct DrawingToolSelectionView: View {
                     }
                 }
             }
+            .background(
+                NavigationLink(destination: DrawingToolSettingsView(selectedTool: selectedToolForSettings ?? .measure)
+                                .environmentObject(drawingToolsManager),
+                               isActive: $showSettings,
+                               label: { EmptyView() })
+            )
         }
     }
 }
